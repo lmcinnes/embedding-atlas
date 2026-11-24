@@ -2,3 +2,4 @@
 benchmark/datasets/
 benchmark/results/
 umap-wasm/pkg/
+umap-wasm/pkg-threads/

@@ -45,6 +45,20 @@ UMAP dimensionality reduction, ported from umap-learn.
 
 WebAssembly bindings via `wasm-bindgen`, exposing both UMAP and NNDescent to JavaScript/TypeScript.
 
+#### Multi-threaded build
+
+The optional `threads` feature runs NNDescent and the layout on a pool of web workers through `wasm-bindgen-rayon`. The default build does not use it. It needs a nightly toolchain with `rust-src` (`rustup toolchain install nightly --component rust-src`) to rebuild the standard library with atomics:
+
+```bash
+cd packages/umap/umap-wasm
+RUSTFLAGS='-C target-feature=+atomics,+bulk-memory,+simd128 -C link-arg=--shared-memory -C link-arg=--max-memory=4294967296 -C link-arg=--import-memory -C link-arg=--export=__wasm_init_tls -C link-arg=--export=__tls_size -C link-arg=--export=__tls_align -C link-arg=--export=__tls_base -C link-arg=--export=__heap_base' \
+  CARGO_TARGET_DIR=../../../target-threads \
+  rustup run nightly cargo build --target wasm32-unknown-unknown --release --features threads -Z build-std=panic_abort,std
+wasm-bindgen ../../../target-threads/wasm32-unknown-unknown/release/umap_wasm.wasm --target web --out-dir pkg-threads
+```
+
+The module exports `initThreadPool(n)`. Call it once, before you create a UMAP or NNDescent instance. The page must be cross-origin isolated (served with `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`), because the workers share memory through a `SharedArrayBuffer`.
+
 ### `benchmark/`
 
 Native benchmark binaries (`umap-bench`, `nndescent-bench`) for performance testing.
