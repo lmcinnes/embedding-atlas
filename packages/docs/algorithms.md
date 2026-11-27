@@ -120,6 +120,10 @@ The instance does not keep the input data. The `"pca"` method needs it as the se
 umap.reset("recursive", data);
 ```
 
+To start again from a layout you supply, for example an edited map, use `resetEmbedding(embedding)`.
+By default the layout is jittered and rescaled like `initEmbedding`. With `{ rescale: false }` it is used as given.
+If the new layout is already close to the result, `setGoodInitialization(true)` selects the shorter warm-up of the Adam and momentum optimizers.
+
 ## NNDescent
 
 You can use the `createNNDescent` function to perform approximate nearest neighbor search:
