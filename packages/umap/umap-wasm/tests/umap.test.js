@@ -443,6 +443,21 @@ describe("createUMAP", () => {
     });
   }
 
+  it("reports gpuActive false and no gpuError on the CPU", async () => {
+    const data = makeRandomData(COUNT, INPUT_DIM);
+    umap = await createUMAP(COUNT, INPUT_DIM, OUTPUT_DIM, data, {
+      seed: 42,
+      nEpochs: 10,
+      initializeMethod: "random",
+    });
+    expect(umap.gpuActive).toBe(false);
+    expect(umap.gpuError).toBeNull();
+    umap.destroy();
+    expect(umap.gpuActive).toBe(false);
+    expect(umap.gpuError).toBeNull();
+    umap = null;
+  });
+
   it("overlapping step() calls are serialized, not dropped (both run)", async () => {
     const data = makeRandomData(COUNT, INPUT_DIM);
     umap = await createUMAP(COUNT, INPUT_DIM, OUTPUT_DIM, data, {

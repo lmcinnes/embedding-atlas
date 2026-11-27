@@ -575,6 +575,18 @@ impl UmapOptimizer {
         self.gpu_error.as_deref()
     }
 
+    /// Whether the layout currently runs on the GPU.
+    pub fn uses_gpu(&self) -> bool {
+        #[cfg(feature = "gpu")]
+        {
+            self.gpu_modern.is_some() || self.gpu_sgd_active()
+        }
+        #[cfg(not(feature = "gpu"))]
+        {
+            false
+        }
+    }
+
     #[cfg(feature = "gpu")]
     fn gpu_sgd_active(&self) -> bool {
         self.gpu_sgd.is_some() && self.optimizer == Optimizer::Sgd

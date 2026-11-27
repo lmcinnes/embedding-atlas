@@ -112,6 +112,7 @@ See `UMAPOptions` in the type definitions for all other options, such as `nNeigh
 
 If you already have the nearest neighbors, use `createUMAPFromKNN(count, outputDim, knnIndices, knnDistances, options)`. It does not need the input vectors, and it accepts the same options.
 With `gpu: true`, the Adam and momentum optimizers also run on the GPU.
+If no GPU is available, the layout runs on the CPU instead. `gpuActive` tells you which one is in use, and `gpuError` holds the error that caused a fallback.
 
 The `reset` method re-initializes the embedding with any of the initialization methods and restarts from epoch 0.
 The instance does not keep the input data. The `"pca"` method needs it as the second argument, and `"recursive"` uses it for its PCA anchor (and a random anchor without it):

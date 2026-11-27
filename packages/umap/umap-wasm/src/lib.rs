@@ -914,6 +914,25 @@ impl Umap {
     pub fn epoch(&self) -> f64 {
         self.optimizer.current_epoch() as f64
     }
+
+    /// Whether the layout currently runs on the GPU (false after a CPU fallback).
+    #[wasm_bindgen(getter, js_name = "gpuActive")]
+    pub fn gpu_active(&self) -> bool {
+        self.optimizer.uses_gpu()
+    }
+
+    /// The GPU error that moved the layout to the CPU, if any.
+    #[wasm_bindgen(getter, js_name = "gpuError")]
+    pub fn gpu_error(&self) -> Option<String> {
+        #[cfg(feature = "gpu")]
+        {
+            self.optimizer.gpu_error().map(str::to_string)
+        }
+        #[cfg(not(feature = "gpu"))]
+        {
+            None
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------

@@ -235,6 +235,12 @@ export interface UMAP {
   /** The schedule horizon (total epochs) of `run` and `stepScheduled`. */
   readonly nEpochs: number;
 
+  /** Whether the layout currently runs on the GPU (a requested GPU falls back to the CPU silently). */
+  readonly gpuActive: boolean;
+
+  /** The GPU error that moved the layout to the CPU, if any. */
+  readonly gpuError: string | null;
+
   /** Change the schedule horizon of `run` and `stepScheduled`. Queued. */
   setNEpochs(nEpochs: number): void;
 

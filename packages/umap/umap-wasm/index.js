@@ -175,6 +175,8 @@ function wrapUmap(umap, count, inputDim, outputDim) {
   umap.copyEmbeddingInto(outBuf);
   let lastEpoch = umap.epoch;
   let lastNEpochs = umap.nEpochs;
+  let lastGpuActive = umap.gpuActive;
+  let lastGpuError = umap.gpuError ?? null;
   const knnIndicesSnapshot = umap.knnIndices;
   const knnDistancesSnapshot = umap.knnDistances;
 
@@ -209,6 +211,16 @@ function wrapUmap(umap, count, inputDim, outputDim) {
     },
     get knnDistances() {
       return destroyed ? new Float32Array(0) : knnDistancesSnapshot;
+    },
+    get gpuActive() {
+      if (destroyed) return false;
+      if (!seq.running) lastGpuActive = umap.gpuActive;
+      return lastGpuActive;
+    },
+    get gpuError() {
+      if (destroyed) return null;
+      if (!seq.running) lastGpuError = umap.gpuError ?? null;
+      return lastGpuError;
     },
     async run() {
       if (destroyed) return;
